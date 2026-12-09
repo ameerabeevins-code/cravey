@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Cravely – Cravings Delivered to Your Doorstep</title>
+<meta name="claude:search" content="Cravely is a food delivery website demo. Browse burgers, pizza, biryani and more, filter and search, add items to a cart, apply offers, check out and track an order. Warm cream, orange and brown design. Similar to Swiggy or Zomato.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cravely – order delicious food from your favourite restaurants.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FFF6E9;--card:#fff;--ink:#3B2314;--mute:#8a6f5d;--or:#FF7A1A;--or2:#FFB36B;--line:#f0dfcb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241710;--card:#33221a;--ink:#fbeedd;--mute:#c9ac95;--line:#4a3427}}
+:root[data-theme="dark"]{--bg:#241710;--card:#33221a;--ink:#fbeedd;--mute:#c9ac95;--line:#4a3427}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0}a{color:inherit;text-decoration:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 4vw;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.5rem;color:var(--or);cursor:pointer}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 12px;border-radius:20px;font-size:.9rem;cursor:pointer;transition:.2s}nav a:hover,nav a.on{background:var(--or);color:#fff}
+.tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);max-width:100%}
+.btn{background:var(--or);color:#fff;padding:10px 20px;border-radius:24px;font-weight:600;transition:.2s}.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px #ff7a1a55}
+.btn.ghost{background:transparent;color:var(--or);border:2px solid var(--or)}
+.cartb{position:relative;background:var(--bg);border-radius:50%;width:42px;height:42px;font-size:1.2rem;color:var(--ink)}
+.cartb b{position:absolute;top:-4px;right:-4px;background:var(--or);color:#fff;border-radius:10px;font-size:.7rem;padding:0 6px}.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.35)}}
+main{max-width:1150px;margin:auto;padding:0 4vw 60px}
+.view{display:none;animation:in .4s}.view.on{display:block}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:50px 0;background:radial-gradient(circle at 80% 30%,#ffd9ab55,transparent 60%)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1}.hero h1 span{color:var(--or)}.hero p{color:var(--mute);margin:16px 0 24px;max-width:460px}
+.hero .btns{display:flex;gap:12px;flex-wrap:wrap}
+.plate{position:relative;height:320px;display:grid;place-items:center}.plate .big{font-size:9rem;filter:drop-shadow(0 20px 20px #0003);animation:fl 5s ease-in-out infinite}
+.plate i{position:absolute;font-style:normal;font-size:2.6rem;animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-16px) rotate(4deg)}}
+h2{font-size:1.6rem;margin:44px 0 18px}
+.cats{display:flex;gap:18px;flex-wrap:wrap}.cat{text-align:center;cursor:pointer;font-size:.9rem}.cat div{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ffe2bd,#ffc78c);display:grid;place-items:center;font-size:2.6rem;margin-bottom:6px;transition:.3s;border:3px solid transparent}.cat:hover div,.cat.on div{transform:scale(1.12) rotate(-6deg);border-color:var(--or)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 4px 14px #7a4a1a14;transition:.3s;position:relative;opacity:0;transform:translateY(20px)}.card.show{opacity:1;transform:none}.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #7a4a1a26}
+.img{height:140px;display:grid;place-items:center;font-size:4.5rem;background:linear-gradient(135deg,#ffeacb,#ffd29b);cursor:pointer}.card:hover .img span{display:inline-block;transform:scale(1.15) rotate(6deg)}.img span{transition:.3s}
+.body{padding:14px}.body h3{font-size:1rem}.meta{color:var(--mute);font-size:.82rem}.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.price{font-weight:700;font-size:1.1rem}.price s{color:var(--mute);font-weight:400;font-size:.8rem}
+.badge{position:absolute;top:10px;left:10px;background:var(--or);color:#fff;font-size:.72rem;padding:2px 10px;border-radius:12px;font-weight:600}
+.heart{position:absolute;top:8px;right:8px;background:#fff;border-radius:50%;width:34px;height:34px;font-size:1rem;color:#d33}
+.add{background:var(--or);color:#fff;border-radius:18px;padding:6px 14px;font-size:.85rem;font-weight:600}.add:active{transform:scale(.9)}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.offer{border-radius:22px;padding:26px;color:#fff;background:linear-gradient(135deg,var(--or),#c2410c);position:relative;overflow:hidden}.offer:nth-child(2){background:linear-gradient(135deg,#6b3a1f,#3B2314)}.offer:nth-child(3){background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.offer h3{font-size:1.3rem}.offer code{display:inline-block;background:#fff3;padding:2px 10px;border-radius:8px;margin-top:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{padding:6px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink)}.chip.on{background:var(--or);color:#fff}
+.rest .img{height:110px}
+.ov{position:fixed;inset:0;background:#0007;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}.ov.on{display:flex}
+.modal{background:var(--card);border-radius:24px;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:24px;position:relative}.x{position:absolute;top:12px;right:14px;background:none;font-size:1.4rem;color:var(--ink)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:90;transform:translateX(105%);transition:.35s;padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));display:flex;flex-direction:column}.drawer.on{transform:none}
+.items{flex:1;overflow:auto}.ci{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.ci .e{font-size:2rem}.ci .n{flex:1;font-size:.9rem}
+.q{display:inline-flex;align-items:center;gap:8px;background:var(--bg);border-radius:16px;padding:2px 8px}.q button{background:none;font-size:1.1rem;color:var(--ink)}
+.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .t{font-weight:700;font-size:1.15rem;border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+.form{display:grid;gap:12px;max-width:520px}.form input,.form select{border-radius:12px;width:100%}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
+.track{display:flex;justify-content:space-between;margin:30px 0;position:relative}.track::before{content:"";position:absolute;top:22px;left:8%;right:8%;height:4px;background:var(--line)}
+.st{text-align:center;flex:1;position:relative;font-size:.85rem;color:var(--mute)}.st div{width:46px;height:46px;border-radius:50%;background:var(--card);border:3px solid var(--line);display:grid;place-items:center;margin:0 auto 6px;font-size:1.3rem;transition:.5s}.st.done{color:var(--ink)}.st.done div{background:var(--or);border-color:var(--or)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,100px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:24px;z-index:99;transition:.3s}.toast.on{transform:translate(-50%,0)}
+footer{background:#3B2314;color:#f5e4d0;padding:40px 4vw 20px}.fg{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px}footer h4{color:var(--or2);margin-bottom:8px}footer p,footer a{display:block;font-size:.85rem;opacity:.85;cursor:pointer;margin:3px 0}.copy{text-align:center;margin-top:24px;font-size:.8rem;opacity:.7}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.plate{height:220px}.plate .big{font-size:6rem}nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header>
+<div class="logo" onclick="go('home')">🍽️ Cravely</div>
+<nav id="nav"></nav>
+<div class="tools">
+<select id="loc" aria-label="Location"><option>Chennai</option><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Hyderabad</option></select>
+<input id="q" placeholder="Search food…" aria-label="Search">
+<button class="btn" id="loginb" onclick="openLogin()">Login</button>
+<button class="cartb" onclick="drawer(1)" aria-label="Cart">🛒<b id="cnt">0</b></button>
+</div></header>
+<main>
+<section class="view" id="v-home">
+<div class="hero"><div><h1>Good Food. <span>Great Mood.</span></h1><p>Discover delicious meals from your favourite restaurants and get them delivered fresh to your doorstep.</p><div class="btns"><button class="btn" onclick="go('explore')">Order Now</button><button class="btn ghost" onclick="go('explore')">Explore Menu</button></div></div>
+<div class="plate"><span class="big">🍔</span><i style="top:6%;left:8%">🍕</i><i style="top:10%;right:6%;animation-delay:-1s">🍟</i><i style="bottom:6%;left:14%;animation-delay:-2s">🥤</i><i style="bottom:10%;right:12%;animation-delay:-3s">🍛</i></div></div>
+<h2>What Are You Craving?</h2><div class="cats" id="cats"></div>
+<h2>Customer Favourites</h2><div class="grid" id="fav"></div>
+<h2>Delicious Deals Just For You</h2><div class="offers" id="offH"></div>
+<h2>Popular Restaurants Near You</h2><div class="grid" id="restH"></div>
+</section>
+<section class="view" id="v-explore"><h2>Explore Foods</h2><div class="chips" id="chips"></div><div class="grid" id="exp"></div><p id="none" class="meta" hidden>No dishes match your search.</p></section>
+<section class="view" id="v-restaurants"><h2>Restaurants</h2><div class="grid" id="restA"></div></section>
+<section class="view" id="v-offers"><h2>Delicious Deals Just For You</h2><div class="offers" id="offA"></div><p class="meta" style="margin-top:14px">Apply a code in your cart. Offers are demo promotions.</p></section>
+<section class="view" id="v-about"><h2>About Us</h2><div class="two"><div><p>Cravely connects hungry people with the best local kitchens. We believe good food makes a great mood, so we pick restaurants carefully, pack meals fresh and deliver them hot.</p><p style="margin-top:12px" class="meta">Cravings Delivered to Your Doorstep – from biryani to brownies, in about 30 minutes.</p></div><div class="card show" style="padding:24px;font-size:1.1rem">🛵 30 min average delivery<br>🍴 500+ partner kitchens<br>⭐ 4.7 average rating</div></div></section>
+<section class="view" id="v-checkout"><h2>Checkout</h2><div class="two"><form class="form" id="cf" onsubmit="placeOrder(event)">
+<input id="cn" placeholder="Full name" required><input id="cp" placeholder="Contact number" pattern="[0-9]{10}" title="10 digit number" required><input id="ca" placeholder="Delivery address" required>
+<select id="pm"><option>UPI</option><option>Cash on Delivery</option><option>Credit Card</option><option>Debit Card</option></select>
+<button class="btn" style="padding:14px">Place Order</button></form><div class="card show" style="padding:20px"><h3>Order Summary</h3><div id="cs"></div></div></div></section>
+<section class="view" id="v-track"><h2>Track Your Delicious Journey</h2><div id="tk"></div></section>
+</main>
+<footer><div class="fg"><div><h4>About Cravely</h4><p>Cravings Delivered to Your Doorstep.</p></div><div><h4>Quick Links</h4><a onclick="go('explore')">Explore Foods</a><a onclick="go('offers')">Offers</a><a onclick="go('track')">Track Order</a></div><div><h4>Contact Us</h4><p>hello@cravely.example</p><p>+91 90000 00000</p></div><div><h4>Social Media</h4><p>Instagram · X · YouTube</p></div><div><h4>Legal</h4><p>Privacy Policy</p><p>Terms and Conditions</p></div></div><div class="copy">© 2026 Cravely. All Rights Reserved.</div></footer>
+<div class="ov" id="ov" onclick="if(event.target===this)closeM()"><div class="modal" id="modal"></div></div>
+<div class="drawer" id="dr"><button class="x" onclick="drawer(0)" style="top:calc(12px + env(safe-area-inset-top,0px))">✕</button><h3>Your Cart</h3><div class="items" id="ci"></div><div id="cart-sum"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const F=[
+{id:1,n:"Classic Cheese Burger",p:149,r:4.8,c:"Burgers",e:"🍔",rs:1,d:"Juicy grilled patty, melted cheddar, crisp lettuce and house sauce in a toasted bun.",i:["Beef/veg patty","Cheddar","Lettuce","Brioche bun"],off:10},
+{id:2,n:"Chicken Dum Biryani",p:199,r:4.9,c:"Biryani",e:"🍛",rs:2,d:"Slow-cooked basmati rice layered with tender spiced chicken, saffron and fried onions.",i:["Basmati rice","Chicken","Saffron","Spices"],off:15},
+{id:3,n:"Margherita Pizza",p:179,r:4.7,c:"Pizza",e:"🍕",rs:3,d:"Stone-baked crust, San Marzano tomato sauce, fresh mozzarella and basil.",i:["Mozzarella","Tomato sauce","Basil","Olive oil"],off:0},
+{id:4,n:"Creamy White Pasta",p:159,r:4.6,c:"Chinese",e:"🍝",rs:3,d:"Penne in a silky white sauce with garlic, herbs and veggies.",i:["Penne","Cream","Garlic","Herbs"],off:10},
+{id:5,n:"Masala Dosa",p:99,r:4.7,c:"South Indian",e:"🥞",rs:4,d:"Crisp golden dosa stuffed with spiced potato, served with sambar and chutneys.",i:["Rice batter","Potato masala","Sambar","Coconut chutney"],off:0},
+{id:6,n:"Idli Sambar",p:79,r:4.5,c:"South Indian",e:"🍚",rs:4,d:"Soft steamed idlis with piping hot sambar and chutneys.",i:["Rice","Urad dal","Sambar"],off:0},
+{id:7,n:"Veg Hakka Noodles",p:129,r:4.4,c:"Chinese",e:"🍜",rs:5,d:"Wok-tossed noodles with crunchy vegetables and soy.",i:["Noodles","Cabbage","Carrot","Soy sauce"],off:5},
+{id:8,n:"Paneer Tikka Pizza",p:229,r:4.6,c:"Pizza",e:"🍕",rs:3,d:"Tandoori paneer, onions and capsicum on a cheesy base.",i:["Paneer","Capsicum","Mozzarella"],off:20},
+{id:9,n:"Chocolate Lava Cake",p:119,r:4.9,c:"Desserts",e:"🍰",rs:6,d:"Warm chocolate cake with a molten centre.",i:["Dark chocolate","Butter","Eggs"],off:0},
+{id:10,n:"Gulab Jamun (2 pcs)",p:69,r:4.6,c:"Desserts",e:"🍡",rs:6,d:"Soft milk dumplings soaked in rose-scented syrup.",i:["Khoya","Sugar syrup","Cardamom"],off:0},
+{id:11,n:"Cold Coffee",p:89,r:4.5,c:"Drinks",e:"🧋",rs:6,d:"Chilled creamy coffee blended with ice cream.",i:["Coffee","Milk","Ice cream"],off:0},
+{id:12,n:"Fresh Lime Soda",p:59,r:4.3,c:"Drinks",e:"🥤",rs:5,d:"Sparkling lime soda, sweet or salted.",i:["Lime","Soda","Mint"],off:0},
+{id:13,n:"Smoky BBQ Burger",p:179,r:4.7,c:"Burgers",e:"🍔",rs:1,d:"Double patty with smoky BBQ sauce and crispy onions.",i:["Patty","BBQ sauce","Onion rings"],off:0},
+{id:14,n:"Mutton Biryani",p:279,r:4.8,c:"Biryani",e:"🍛",rs:2,d:"Fragrant biryani with melt-in-mouth mutton.",i:["Basmati","Mutton","Spices"],off:10}];
+const R=[{n:"Burger Barn",c:"Burgers · Drinks",r:4.6,t:"25 min",f:30,e:"🍔"},{n:"Biryani Bhai",c:"Biryani · Kebabs",r:4.8,t:"35 min",f:40,e:"🍛"},{n:"Pizza Piazza",c:"Pizza · Pasta",r:4.5,t:"30 min",f:35,e:"🍕"},{n:"Dosa Corner",c:"South Indian",r:4.7,t:"20 min",f:0,e:"🥞"},{n:"Wok & Roll",c:"Chinese · Drinks",r:4.4,t:"30 min",f:30,e:"🍜"},{n:"Sweet Tooth",c:"Desserts · Drinks",r:4.9,t:"25 min",f:25,e:"🍰"}];
+const CATS=[["Burgers","🍔"],["Pizza","🍕"],["Biryani","🍛"],["South Indian","🥞"],["Chinese","🍜"],["Desserts","🍰"],["Drinks","🥤"]];
+const OFF=[["50% OFF on First Order","Up to ₹150 off","CRAVE50"],["Buy 1 Get 1 Free","On selected desserts","BOGO"],["Free Delivery on Orders Above ₹499","No code needed","FREEDEL"]];
+let S={cart:{},wish:[],user:null,order:null,code:null,cat:"All"};
+try{Object.assign(S,JSON.parse(localStorage.getItem("cravely")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("cravely",JSON.stringify(S))}catch(e){}};
+const price=f=>Math.round(f.p*(1-f.off/100)),inr=n=>"₹"+n.toLocaleString("en-IN"),byId=i=>F.find(f=>f.id==i);
+const stars=r=>"★ "+r.toFixed(1);
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),1800)}
+/* views */
+const V=["home","explore","restaurants","offers","about"];
+$("#nav").innerHTML=V.map(v=>`<a data-v="${v}" onclick="go('${v}')">${{home:"Home",explore:"Explore Foods",restaurants:"Restaurants",offers:"Offers",about:"About Us"}[v]}</a>`).join("");
+function go(v){if(!$("#v-"+v))v="home";$$(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));$$("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));drawer(0);closeM();
+if(location.hash!="#"+v)history.replaceState(null,"","#"+v);scrollTo({top:0,behavior:"smooth"});
+if(v=="explore")renderExp();if(v=="checkout")renderCheckout();if(v=="track")renderTrack();reveal()}
+function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.1});$$(".card:not(.show)").forEach(c=>io.observe(c))}
+/* cards */
+function card(f){const pr=price(f);return`<div class="card">${f.off?`<span class="badge">${f.off}% OFF</span>`:""}<button class="heart" onclick="wish(${f.id})" aria-label="Wishlist">${S.wish.includes(f.id)?"♥":"♡"}</button><div class="img" onclick="detail(${f.id})"><span>${f.e}</span></div><div class="body"><h3>${f.n}</h3><div class="meta">${f.c} · <span style="color:#e08a00">${stars(f.r)}</span></div><div class="row"><div class="price">${inr(pr)} ${f.off?`<s>${inr(f.p)}</s>`:""}</div><button class="add" onclick="add(${f.id},1)">Add +</button></div></div></div>`}
+function renderHome(){$("#cats").innerHTML=CATS.map(c=>`<div class="cat" onclick="S.cat='${c[0]}';go('explore')"><div>${c[1]}</div>${c[0]}</div>`).join("");
+$("#fav").innerHTML=[1,2,3,4].map(i=>card(byId(i))).join("");
+const o=OFF.map(o=>`<div class="offer"><h3>${o[0]}</h3><p>${o[1]}</p><code>${o[2]}</code><br><button class="btn" style="margin-top:12px;background:#fff;color:#3B2314" onclick="applyCode('${o[2]}')">Apply</button></div>`).join("");$("#offH").innerHTML=$("#offA").innerHTML=o;
+const r=R.map((r,i)=>`<div class="card rest"><div class="img" onclick="S.cat='All';$('#q').value='';filterRest(${i})">${r.e}</div><div class="body"><h3>${r.n}</h3><div class="meta">${r.c}</div><div class="row meta"><span style="color:#e08a00">${stars(r.r)}</span><span>🕒 ${r.t}</span><span>${r.f?inr(r.f)+" delivery":"Free delivery"}</span></div></div></div>`).join("");$("#restH").innerHTML=$("#restA").innerHTML=r}
+function filterRest(i){S.rf=i+1;go("explore")}
+function renderExp(){const q=$("#q").value.toLowerCase().trim();$("#chips").innerHTML=["All",...CATS.map(c=>c[0])].map(c=>`<button class="chip ${S.cat==c?"on":""}" onclick="S.cat='${c}';renderExp()">${c}</button>`).join("")+(S.rf?`<button class="chip on" onclick="S.rf=0;renderExp()">${R[S.rf-1].n} ✕</button>`:"");
+const l=F.filter(f=>(S.cat=="All"||f.c==S.cat)&&(!S.rf||f.rs==S.rf)&&(!q||(f.n+f.c).toLowerCase().includes(q)));
+$("#exp").innerHTML=l.map(card).join("");$("#none").hidden=!!l.length;reveal()}
+$("#q").addEventListener("input",()=>{if(!$("#v-explore").classList.contains("on"))go("explore");else renderExp()});
+/* wishlist, details */
+function wish(i){S.wish=S.wish.includes(i)?S.wish.filter(x=>x!=i):[...S.wish,i];save();toast(S.wish.includes(i)?"Added to wishlist ♥":"Removed from wishlist");renderHome();if($("#v-explore").classList.contains("on"))renderExp();reveal()}
+function openM(h){$("#modal").innerHTML=`<button class="x" onclick="closeM()">✕</button>`+h;$("#ov").classList.add("on")}function closeM(){$("#ov").classList.remove("on")}
+let dq=1;function detail(i){const f=byId(i);dq=1;openM(`<div style="font-size:7rem;text-align:center">${f.e}</div><h2 style="margin:8px 0">${f.n}</h2><div class="meta">${f.c} · ${stars(f.r)}</div><p style="margin:10px 0">${f.d}</p><p><b>Ingredients:</b> ${f.i.join(", ")}</p><div class="row"><div class="price">${inr(price(f))}</div><span class="q"><button onclick="dqty(-1)">−</button><b id="dq">1</b><button onclick="dqty(1)">+</button></span></div><button class="btn" style="width:100%;margin:14px 0" onclick="add(${f.id},dq);closeM()">Add to Cart</button><h4>Customer Reviews</h4><p class="meta">“Absolutely delicious, arrived hot!” – Priya ★★★★★</p><p class="meta">“Great portion size for the price.” – Arjun ★★★★☆</p>`)}
+function dqty(d){dq=Math.max(1,dq+d);$("#dq").textContent=dq}
+/* cart */
+function add(i,n){S.cart[i]=(S.cart[i]||0)+n;save();cartUI();toast(`${byId(i).n} added 🛒`);const c=$("#cnt");c.classList.remove("bump");void c.offsetWidth;c.classList.add("bump")}
+function qty(i,d){S.cart[i]=(S.cart[i]||0)+d;if(S.cart[i]<=0)delete S.cart[i];save();cartUI()}
+function totals(){let sub=0;for(const i in S.cart)sub+=price(byId(i))*S.cart[i];let disc=0,del=sub&&sub<499?40:0;
+if(S.code=="CRAVE50")disc=Math.min(150,Math.round(sub*.5));if(S.code=="FREEDEL")del=0;if(S.code=="BOGO"){disc=Object.keys(S.cart).filter(i=>byId(i).c=="Desserts").reduce((a,i)=>a+price(byId(i)),0)}
+if(sub>=499)del=0;return{sub,disc,del,tot:Math.max(0,sub-disc+del)}}
+function applyCode(c){c=c.trim().toUpperCase();if(!OFF.some(o=>o[2]==c)){toast("Invalid code");return}S.code=c;save();toast(c+" applied ✓");cartUI()}
+function sumHTML(){const t=totals();return`<div class="sum"><div><span>Subtotal</span><span>${inr(t.sub)}</span></div><div><span>Delivery Fee</span><span>${t.del?inr(t.del):"Free"}</span></div><div><span>Discount${S.code?" ("+S.code+")":""}</span><span>−${inr(t.disc)}</span></div><div class="t"><span>Total</span><span>${inr(t.tot)}</span></div></div>`}
+function cartUI(){const ks=Object.keys(S.cart);$("#cnt").textContent=ks.reduce((a,k)=>a+S.cart[k],0);
+$("#ci").innerHTML=ks.length?ks.map(k=>{const f=byId(k);return`<div class="ci"><span class="e">${f.e}</span><div class="n">${f.n}<br><b>${inr(price(f)*S.cart[k])}</b></div><span class="q"><button onclick="qty(${k},-1)">−</button>${S.cart[k]}<button onclick="qty(${k},1)">+</button></span><button onclick="qty(${k},-S.cart[${k}])" aria-label="Remove" style="background:none">🗑️</button></div>`}).join(""):`<p class="meta" style="margin-top:20px">Your cart is empty. Time to satisfy that craving!</p>`;
+$("#cart-sum").innerHTML=ks.length?`<div style="display:flex;gap:6px;margin:10px 0"><input id="cc" placeholder="Coupon code" style="flex:1"><button class="btn" onclick="applyCode($('#cc').value)" style="padding:8px 14px">Apply</button></div>${sumHTML()}<button class="btn" style="width:100%;margin-top:10px" onclick="go('checkout')">Proceed to Checkout</button>`:"";
+if($("#v-checkout").classList.contains("on"))renderCheckout()}
+function drawer(o){$("#dr").classList.toggle("on",!!o)}
+/* login */
+function openLogin(){if(S.user){S.user=null;save();loginUI();toast("Logged out");return}openM(`<h2>Welcome to Cravely</h2><form class="form" style="margin-top:14px" onsubmit="doLogin(event)"><input id="ln" placeholder="Your name" required><input id="le" type="email" placeholder="Email" required><button class="btn">Login</button></form><p class="meta" style="margin-top:8px">Demo login – saved only in this browser.</p>`)}
+function doLogin(e){e.preventDefault();S.user={n:$("#ln").value,e:$("#le").value};save();closeM();loginUI();toast("Hi "+S.user.n+" 👋")}
+function loginUI(){$("#loginb").textContent=S.user?"Hi, "+S.user.n.split(" ")[0]+" · Logout":"Login"}
+/* checkout + tracking */
+function renderCheckout(){if(!Object.keys(S.cart).length){$("#cs").innerHTML=`<p class="meta">Your cart is empty.</p>`;return}
+$("#cs").innerHTML=Object.keys(S.cart).map(k=>`<div class="row"><span>${byId(k).e} ${byId(k).n} × ${S.cart[k]}</span><span>${inr(price(byId(k))*S.cart[k])}</span></div>`).join("")+`<hr style="border:0;border-top:1px solid var(--line);margin:10px 0">`+sumHTML();if(S.user){$("#cn").value=$("#cn").value||S.user.n}}
+function placeOrder(e){e.preventDefault();if(!Object.keys(S.cart).length){toast("Your cart is empty");return}
+S.order={id:"CRV"+Math.floor(1e4+Math.random()*9e4),t:Date.now(),tot:totals().tot,addr:$("#ca").value,pm:$("#pm").value,n:$("#cn").value};S.cart={};S.code=null;save();cartUI();go("track");toast("Order placed! 🎉")}
+const ST=[["Order Confirmed","✅"],["Food Preparing","👨‍🍳"],["Out for Delivery","🛵"],["Delivered","🏠"]];let tv;
+function renderTrack(){clearInterval(tv);const o=S.order;if(!o){$("#tk").innerHTML=`<p class="meta">No active order yet. <a style="color:var(--or);cursor:pointer" onclick="go('explore')">Order something tasty →</a></p>`;return}
+const draw=()=>{const s=Math.min(3,Math.floor((Date.now()-o.t)/8000));$("#tk").innerHTML=`<p>Order <b>${o.id}</b> · ${inr(o.tot)} · ${o.pm}<br><span class="meta">Delivering to ${o.addr}</span></p><div class="track">${ST.map((x,i)=>`<div class="st ${i<=s?"done":""}"><div>${x[1]}</div>${x[0]}</div>`).join("")}</div><p>${s==3?"Enjoy your meal! 🍽️":"Estimated arrival in "+Math.max(5,30-s*8)+" min"}</p>`;if(s==3)clearInterval(tv)};draw();tv=setInterval(draw,1000)}
+/* init */
+loginUI();renderHome();cartUI();addEventListener("hashchange",()=>go(location.hash.slice(1)||"home"));go(location.hash.slice(1)||"home");
+</script></body></html>
